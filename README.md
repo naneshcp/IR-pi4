@@ -1,6 +1,6 @@
-# Experiment ___: Object Detection Using IR Sensor and Raspberry Pi 4 with Edge Computing
-## Name:
-## Reg No:
+# Experiment 5: Object Detection Using IR Sensor and Raspberry Pi 4 with Edge Computing
+## Name: Naneshvaran C
+## Reg No:212224110038
 # Aim
 To interface an Infrared (IR) obstacle detection sensor with Raspberry Pi 4, detect the presence of objects, and perform local data processing using edge computing to identify object presence and generate an appropriate response.
 # Components Required
@@ -91,8 +91,38 @@ Step 6: Perform edge computing
 5. Display the processed information locally without requiring cloud communication.
 
 # Output
-* Python code
-* Circuit Connection
-* Code Execution Output
+## Python code
+```
+import RPi.GPIO as GPIO
+import time
+
+# Input and Output Specification
+IR_SENSOR = 17
+LED = 27
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(IR_SENSOR, GPIO.IN)
+GPIO.setup(LED, GPIO.OUT)
+
+try:
+    while True:
+        if GPIO.input(IR_SENSOR) == GPIO.LOW:
+            print("Object Detected")
+            GPIO.output(LED, GPIO.HIGH)
+        else:
+            print("No Object Detected")
+            GPIO.output(LED, GPIO.LOW)
+
+        time.sleep(1)
+
+except KeyboardInterrupt:
+    GPIO.cleanup()
+```
+## Circuit Connection
+<img width="3119" height="4160" alt="WhatsApp Image 2026-12-12 at 1 47 18 PM (1)" src="https://github.com/user-attachments/assets/37751be3-0050-4345-8cb0-e13555ab6291" />
+
+## Code Execution Output
+<img width="1640" height="1050" alt="IR-Object-Detection-Output" src="https://github.com/user-attachments/assets/460fcdeb-54e6-4184-a863-fb237e06ec49" />
+
 # Result
 The object detection system was successfully designed and implemented using an IR obstacle detection sensor and Raspberry Pi 4. The sensor detected the presence of objects based on reflected infrared radiation and generated a digital output signal. Raspberry Pi processed the sensor data locally and controlled the LED according to the object detection status.
